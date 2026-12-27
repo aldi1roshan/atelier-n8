@@ -12,7 +12,7 @@ const SECONDARY = [
   { href: "/best-sellers", label: "Best Sellers" },
   { href: "/collections", label: "Collections" },
   { href: "/about", label: "The House" },
-  { href: "/account", label: "Demo Account" },
+  { href: "/account", label: "Account" },
   { href: "/wishlist", label: "Wishlist" },
   { href: "/contact", label: "Contact Us" },
   { href: "/faq", label: "FAQ" },

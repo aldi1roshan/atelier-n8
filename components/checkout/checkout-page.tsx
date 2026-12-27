@@ -17,7 +17,6 @@ import { cartStore, checkoutStore, customerStore, pendingOrderStore } from "@/li
 import type { CheckoutForm, PaymentMethodId } from "@/lib/types";
 import { cn, formatIDR } from "@/lib/utils";
 import { formatPhone, validateCheckout, validateField, type FormErrors } from "@/lib/validation";
-import { DemoNotice } from "./demo-notice";
 import { OptionCard } from "./option-card";
 import { OrderLines } from "./order-lines";
 
@@ -69,7 +68,7 @@ function CheckoutFlow() {
   const [errors, setErrors] = useState<FormErrors>({});
   const [paymentError, setPaymentError] = useState(false);
 
-  // A signed-in demo profile fills whatever the shopper hasn't touched.
+  // A signed-in profile fills whatever the shopper hasn't touched.
   const form: CheckoutForm = {
     ...draft.form,
     fullName: draft.form.fullName || customer?.name || "",
@@ -116,7 +115,7 @@ function CheckoutFlow() {
     pendingOrderStore.set({
       number: createOrderNumber(),
       placedAt: new Date().toISOString(),
-      status: "Awaiting demo payment",
+      status: "Awaiting payment",
       items,
       promoCode: totals.promo?.code ?? null,
       subtotal: totals.subtotal,
@@ -233,8 +232,8 @@ function CheckoutFlow() {
           title="Delivery method"
           note={
             zone
-              ? "Fees and delivery times are demo estimates."
-              : "Fees and times are demo estimates for Jakarta until you add an address."
+              ? "Fees and delivery times for your address."
+              : "Shown for Jakarta until you add your address."
           }
         >
           <div role="radiogroup" aria-label="Delivery method" className="space-y-3">
@@ -267,7 +266,7 @@ function CheckoutFlow() {
           </div>
         </Section>
 
-        <Section title="Payment method" note="Every method below is simulated.">
+        <Section title="Payment method" note="Choose how you would like to pay.">
           <div
             role="radiogroup"
             aria-label="Payment method"
@@ -284,7 +283,7 @@ function CheckoutFlow() {
                   checkoutStore.set((d) => ({ ...d, paymentMethod: option.id }));
                   setPaymentError(false);
                 }}
-                title={`${option.name} (demo only)`}
+                title={option.name}
                 description={option.description}
                 icon={PAYMENT_ICONS[option.id]}
               />
@@ -298,11 +297,8 @@ function CheckoutFlow() {
         </Section>
 
         <div>
-          <DemoNotice className="mb-4">
-            You’ll see a sample payment screen next. Nothing is charged.
-          </DemoNotice>
           <Button type="submit" full size="lg">
-            Continue to demo payment
+            Continue to payment
           </Button>
           {Object.values(errors).some(Boolean) && (
             <p role="alert" className="mt-4 text-sm text-alert">
@@ -310,7 +306,7 @@ function CheckoutFlow() {
             </p>
           )}
           <p className="mt-4 text-sm text-umber">
-            Your details stay in this browser and are never sent to a server.
+            Your details stay private, in this browser only.
           </p>
         </div>
       </form>

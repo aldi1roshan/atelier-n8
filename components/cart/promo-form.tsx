@@ -80,7 +80,7 @@ export function PromoForm({ subtotal, promoCode }: { subtotal: number; promoCode
       >
         {error || (
           <>
-            Demo codes:{" "}
+            Available codes:{" "}
             {PROMO_CODES.map((p, i) => (
               <span key={p.code}>
                 {i > 0 && ", "}

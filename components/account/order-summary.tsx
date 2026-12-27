@@ -5,19 +5,19 @@ import { paymentName, shippingName } from "@/lib/orders";
 import type { Order } from "@/lib/types";
 import { formatDate } from "@/lib/utils";
 
-/** The full record of a demo order. Shown on the confirmation page and in the account. */
+/** The full record of an order. Shown on the confirmation page and in the account. */
 export function OrderSummary({ order }: { order: Order }) {
   const c = order.customer;
   return (
     <div className="grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
       <dl className="grid content-start gap-x-8 gap-y-7 sm:grid-cols-2">
-        <Fact label="Demo order number" wide>
+        <Fact label="Order number" wide>
           <span className="font-serif text-2xl">{order.number}</span>
         </Fact>
         <Fact label="Placed">{formatDate(order.placedAt)}</Fact>
         <Fact label="Status">{order.status}</Fact>
-        <Fact label="Delivery">{shippingName(order.shippingMethod)}, demo</Fact>
-        <Fact label="Payment">{paymentName(order.paymentMethod)}, simulated</Fact>
+        <Fact label="Delivery">{shippingName(order.shippingMethod)}</Fact>
+        <Fact label="Payment">{paymentName(order.paymentMethod)}</Fact>
         <Fact label="Contact">
           {c.fullName}
           <br />

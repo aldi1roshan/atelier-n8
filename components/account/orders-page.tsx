@@ -26,7 +26,7 @@ export function OrdersPage() {
               </Button>
             }
           >
-            Complete the demo checkout once and the order will appear here.
+            Your orders will appear here once you place one.
           </EmptyState>
         ) : (
           <ul>
@@ -82,7 +82,7 @@ export function OrderDetailPage({ number }: { number: string }) {
             <OrderSummary order={order} />
           ) : (
             <p className="text-umber">
-              {number} isn’t stored in this browser. Demo orders can’t be opened on another device.
+              {number} can’t be found. Orders can be opened on the device that placed them.
             </p>
           )}
         </>

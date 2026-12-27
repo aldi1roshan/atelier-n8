@@ -6,8 +6,8 @@ import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { TextField } from "@/components/ui/field";
 import { orderPieces } from "@/lib/orders";
-import { clearDemoData, customerStore, ordersStore, wishlistStore } from "@/lib/stores";
-import type { DemoCustomer } from "@/lib/types";
+import { clearAllData, customerStore, ordersStore, wishlistStore } from "@/lib/stores";
+import type { Customer } from "@/lib/types";
 import { toast } from "@/lib/ui-store";
 import { formatDate, formatIDR, pluralize } from "@/lib/utils";
 import { isEmail, isIndonesianMobile } from "@/lib/validation";
@@ -17,7 +17,7 @@ export function ProfilePage() {
   return <AccountShell title="Your account">{(c) => <Profile customer={c} />}</AccountShell>;
 }
 
-function Profile({ customer }: { customer: DemoCustomer }) {
+function Profile({ customer }: { customer: Customer }) {
   const [draft, setDraft] = useState(customer);
   const [errors, setErrors] = useState<Partial<Record<"name" | "email" | "phone", string>>>({});
   const orders = ordersStore.use();
@@ -37,7 +37,7 @@ function Profile({ customer }: { customer: DemoCustomer }) {
     setErrors(found);
     if (Object.values(found).some(Boolean)) return;
     customerStore.set({ ...draft, name: draft.name.trim(), email: draft.email.trim() });
-    toast({ title: "Profile saved", description: "Kept in this browser only." });
+    toast({ title: "Profile saved", description: "Your details are up to date." });
   };
 
   const field = (key: "name" | "email" | "phone") => ({
@@ -53,7 +53,7 @@ function Profile({ customer }: { customer: DemoCustomer }) {
           Your details
         </h2>
         <p className="mt-2 text-umber">
-          These fill in the checkout for you. Demo customer since {formatDate(customer.since)}.
+          These fill in the checkout for you. With us since {formatDate(customer.since)}.
         </p>
         <form noValidate onSubmit={save} className="mt-8 grid gap-5 sm:grid-cols-2">
           <TextField label="Name" autoComplete="name" className="sm:col-span-2" {...field("name")} />
@@ -90,7 +90,7 @@ function Profile({ customer }: { customer: DemoCustomer }) {
             </div>
           ) : (
             <p className="mt-4 text-umber">
-              No demo orders yet.{" "}
+              No orders yet.{" "}
               <Link href="/shop" className="link-line text-ink">
                 Start shopping
               </Link>
@@ -112,26 +112,26 @@ function Profile({ customer }: { customer: DemoCustomer }) {
 
         <section aria-labelledby="session-title" className="border-t pt-8">
           <h2 id="session-title" className="sr-only">
-            Demo session
+            Session
           </h2>
           <div className="flex flex-wrap gap-3">
             <Button
               variant="outline"
               onClick={() => {
                 customerStore.reset();
-                toast({ title: "Signed out of the demo account" });
+                toast({ title: "You’re signed out" });
               }}
             >
               Sign out
             </Button>
             <ConfirmDialog
-              trigger={<Button variant="ghost">Clear demo data</Button>}
-              title="Clear all demo data?"
+              trigger={<Button variant="ghost">Clear my data</Button>}
+              title="Clear all your data?"
               description="This removes your profile, orders, wishlist, bag and checkout details from this browser. It can’t be undone."
               confirmLabel="Clear everything"
               onConfirm={() => {
-                clearDemoData();
-                toast({ title: "Demo data cleared" });
+                clearAllData();
+                toast({ title: "Your data has been cleared" });
               }}
             />
           </div>

@@ -9,9 +9,9 @@ import { customerStore } from "@/lib/stores";
 import { toast } from "@/lib/ui-store";
 import { isEmail } from "@/lib/validation";
 
-const signIn = (name: string, email: string, phone = "") => {
-  customerStore.set({ name, email, phone, since: new Date().toISOString() });
-  toast({ title: `Welcome, ${name.split(" ")[0]}`, description: "You’re in the demo account." });
+const signIn = (name: string, email: string) => {
+  customerStore.set({ name, email, phone: "", since: new Date().toISOString() });
+  toast({ title: `Welcome, ${name.split(" ")[0]}`, description: "You’re signed in." });
 };
 
 export function SignIn() {
@@ -22,7 +22,7 @@ export function SignIn() {
   const submit = (event: FormEvent) => {
     event.preventDefault();
     const found = {
-      name: name.trim().length < 2 ? "Enter a name. It can be invented." : undefined,
+      name: name.trim().length < 2 ? "Enter your name." : undefined,
       email: isEmail(email) ? undefined : "Enter an email address, for example name@example.com.",
     };
     setErrors(found);
@@ -33,10 +33,9 @@ export function SignIn() {
     <div className="grid min-h-svh lg:grid-cols-2">
       <div className="gutter flex flex-col justify-center pb-20 pt-32">
         <div className="mx-auto w-full max-w-md">
-          <h1 className="display text-5xl sm:text-6xl">Sign in to the demo</h1>
+          <h1 className="display text-5xl sm:text-6xl">Sign in</h1>
           <p className="mt-5 text-umber">
-            There are no real accounts here, so there is no password. Use any name and email. They
-            stay in this browser.
+            Your orders, details and saved pieces, in one place. Enter your name and email to continue.
           </p>
           <form noValidate onSubmit={submit} className="mt-10 space-y-5">
             <TextField
@@ -55,18 +54,9 @@ export function SignIn() {
               onChange={(e) => setEmail(e.target.value)}
             />
             <Button type="submit" full size="lg">
-              Enter demo account
+              Sign in
             </Button>
           </form>
-          <Button
-            variant="outline"
-            full
-            size="lg"
-            className="mt-3"
-            onClick={() => signIn("Ayu Larasati", "ayu@example.com", "0812 3456 7890")}
-          >
-            Use a sample customer
-          </Button>
         </div>
       </div>
       <div className="relative hidden bg-sand lg:block">

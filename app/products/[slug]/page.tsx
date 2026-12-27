@@ -111,7 +111,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                           within 14 days.
                         </p>
                         <p className="mt-3">
-                          These are demo estimates. No parcel will be sent.{" "}
+                          
                           <Link href="/shipping-returns" className="link-line text-ink">
                             Read the full policy
                           </Link>

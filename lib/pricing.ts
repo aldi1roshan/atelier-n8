@@ -12,7 +12,7 @@ export function checkPromo(input: string, subtotal: number): PromoResult {
   const code = input.trim().toUpperCase();
   if (!code) return { ok: false, message: "Enter a promo code." };
   const promo = PROMO_CODES.find((p) => p.code === code);
-  if (!promo) return { ok: false, message: `“${code}” isn’t one of our demo codes.` };
+  if (!promo) return { ok: false, message: `“${code}” isn’t one of our codes.` };
   if (subtotal < promo.minimum) {
     return { ok: false, message: `${code} applies to orders over ${formatIDR(promo.minimum)}.` };
   }

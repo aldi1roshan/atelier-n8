@@ -32,9 +32,9 @@ export interface Product {
   sizeLabel?: string;
   badges: Badge[];
   featured: boolean;
-  /** Demo stock figure, not synchronised with anything. */
+  /** Stock figure, not synchronised with anything. */
   stock: number;
-  /** Demo popularity score, 0 to 100. */
+  /** Popularity score, 0 to 100. */
   popularity: number;
   releasedAt: string;
   details: string[];
@@ -96,7 +96,7 @@ export interface OrderItem extends CartLine {
 export interface Order extends OrderTotals {
   number: string;
   placedAt: string;
-  status: "Awaiting demo payment" | "Confirmed (demo)";
+  status: "Awaiting payment" | "Confirmed";
   items: OrderItem[];
   promoCode: string | null;
   shippingMethod: ShippingMethodId;
@@ -104,7 +104,7 @@ export interface Order extends OrderTotals {
   customer: CheckoutForm;
 }
 
-export interface DemoCustomer {
+export interface Customer {
   name: string;
   email: string;
   phone: string;

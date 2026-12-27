@@ -12,8 +12,7 @@ export function Footer() {
               Made slowly, worn often, kept for good.
             </p>
             <p className="mt-6 max-w-sm text-beige/80">
-              ATELIER N°8 is a fictional house, created by SHANCORE as a portfolio demonstration.
-              Nothing here is for sale, and no order or payment is real.
+              Clothing, leather goods, watches and fragrance from a small table of eight.
             </p>
           </div>
           <nav aria-label="Footer" className="grid grid-cols-2 gap-10 sm:grid-cols-3">
@@ -39,7 +38,7 @@ export function Footer() {
         </div>
 
         <div className="mt-8 flex flex-col gap-4 border-t border-ivory/15 py-7 text-sm text-beige/80 sm:flex-row sm:items-center sm:justify-between">
-          <p>Portfolio project by SHANCORE, 2026. Prices shown in Indonesian rupiah.</p>
+          <p>© 2026 ATELIER N°8. A concept store by SHANCORE; orders are not fulfilled.</p>
           <ul className="flex gap-6">
             {LEGAL_LINKS.map((link) => (
               <li key={link.href}>

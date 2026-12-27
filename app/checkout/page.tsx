@@ -8,7 +8,7 @@ export default function Page() {
   return (
     <>
       <PageHeader title="Checkout">
-        <p>A working demonstration. Use invented details if you prefer; nothing leaves your browser.</p>
+        <p>A few details, and your pieces are almost on their way.</p>
       </PageHeader>
       <CheckoutPage />
     </>

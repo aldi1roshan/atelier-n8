@@ -40,7 +40,7 @@ export const FOOTER_COLUMNS = [
       { href: "/contact", label: "Contact Us" },
       { href: "/faq", label: "FAQ" },
       { href: "/shipping-returns", label: "Shipping & Returns" },
-      { href: "/account", label: "Demo Account" },
+      { href: "/account", label: "Account" },
       { href: "/wishlist", label: "Wishlist" },
     ],
   },

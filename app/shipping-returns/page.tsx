@@ -5,7 +5,7 @@ import { formatIDR } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Shipping & Returns",
-  description: "Demo delivery options, estimated fees and return terms for ATELIER N°8.",
+  description: "Delivery options, fees and return terms for ATELIER N°8.",
 };
 
 const ZONES = [
@@ -18,7 +18,7 @@ export default function ShippingReturnsPage() {
   return (
     <ProsePage
       title="Shipping & returns"
-      intro="How delivery and returns would work. Every fee and time here is a demo estimate, and no parcel is ever sent."
+      intro="How your pieces travel, what it costs, and what to do if something isn’t right."
       sections={[
         {
           title: "Delivery options",
@@ -83,13 +83,13 @@ export default function ShippingReturnsPage() {
           title: "Returns",
           body: (
             <>
-              <p>You would have 14 days from delivery to return a piece for a refund, provided it is:</p>
+              <p>You have 14 days from delivery to return a piece for a refund, provided it is:</p>
               <ul>
                 <li>unworn, unwashed and unaltered;</li>
                 <li>in its original packaging, with labels attached;</li>
                 <li>not a fragrance that has been opened, or pierced jewellery.</li>
               </ul>
-              <p>Refunds would go to the original payment method within seven working days.</p>
+              <p>Refunds go to the original payment method within seven working days.</p>
             </>
           ),
         },
@@ -106,9 +106,7 @@ export default function ShippingReturnsPage() {
           title: "Damaged or missing parcels",
           body: (
             <p>
-              Every delivery would be insured until it is signed for. If something arrived damaged,
-              you would write to us within three days with a photograph, and we would repair, replace
-              or refund it.
+              Every delivery is insured until it is signed for. If something arrives damaged, write to us within three days with a photograph, and we will repair, replace or refund it.
             </p>
           ),
         },

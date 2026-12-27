@@ -4,14 +4,14 @@ import { ProsePage } from "@/components/content/prose-page";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "What this portfolio demo stores in your browser, and what it does not collect.",
+  description: "What this site stores in your browser, and what it does not collect.",
 };
 
 export default function PrivacyPage() {
   return (
     <ProsePage
       title="Privacy policy"
-      intro="A short policy, because the site collects very little. It describes how this demonstration actually behaves."
+      intro="A short policy, because the site collects very little. It describes how the site actually behaves."
       sections={[
         {
           title: "What we collect",
@@ -27,17 +27,16 @@ export default function PrivacyPage() {
           title: "What stays in your browser",
           body: (
             <>
-              <p>To make the demo useful, these are saved in your browser’s local storage:</p>
+              <p>These are saved in your browser’s local storage:</p>
               <ul>
                 <li>the contents of your bag and any promo code;</li>
                 <li>your wishlist and recently viewed pieces;</li>
-                <li>the name, email and phone number in your demo profile;</li>
+                <li>the name, email and phone number in your profile;</li>
                 <li>checkout details you have typed, including the address;</li>
-                <li>demo orders.</li>
+                <li>your orders.</li>
               </ul>
               <p>
-                Anyone who uses the same browser could see them. If you share a device, use invented
-                details.
+                Anyone who uses the same browser could see them. If you share a device, clear them when you finish.
               </p>
             </>
           ),
@@ -48,9 +47,9 @@ export default function PrivacyPage() {
             <p>
               Open the{" "}
               <Link href="/account" className="link-line text-ink">
-                demo account
+                account page
               </Link>{" "}
-              and choose “Clear demo data”, or clear this site’s data in your browser settings. Either
+              and choose “Clear my data”, or clear this site’s data in your browser settings. Either
               one removes everything immediately.
             </p>
           ),
@@ -68,8 +67,7 @@ export default function PrivacyPage() {
           title: "Forms",
           body: (
             <p>
-              The newsletter and contact forms are demonstrations. What you type is checked in your
-              browser and then discarded.
+              What you type in the newsletter and contact forms is checked in your browser and then discarded. It is not sent to us.
             </p>
           ),
         },

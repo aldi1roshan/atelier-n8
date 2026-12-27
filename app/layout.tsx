@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: "ATELIER N°8 | Contemporary luxury", template: "%s | ATELIER N°8" },
   description:
-    "Clothing, leather goods, watches and fragrance from ATELIER N°8, a fictional fashion house. A portfolio demonstration by SHANCORE.",
+    "Clothing, leather goods, watches and fragrance from ATELIER N°8. A concept fashion house by SHANCORE.",
   openGraph: {
     siteName: "ATELIER N°8",
     type: "website",

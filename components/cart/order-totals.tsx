@@ -29,7 +29,6 @@ export function OrderTotals({
       <div className="flex justify-between gap-6">
         <dt>
           {shippingLabel}
-          <span className="block text-sm text-umber">Demo estimate</span>
         </dt>
         <dd>{totals.shipping === 0 ? "Complimentary" : formatIDR(totals.shipping)}</dd>
       </div>

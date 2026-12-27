@@ -33,11 +33,11 @@ export function SuccessPage() {
         title="We can’t find that order"
         action={
           <Button asChild>
-            <Link href="/account/orders">View demo orders</Link>
+            <Link href="/account/orders">View orders</Link>
           </Button>
         }
       >
-        Demo orders live in the browser that placed them. This one isn’t stored here.
+        Orders can be opened on the device that placed them.
       </EmptyState>
     );
   }
@@ -53,8 +53,7 @@ export function SuccessPage() {
               <span className="rise-in block italic [animation-delay:120ms]">{firstName}.</span>
             </h1>
             <p className="fade-up mt-6 max-w-md text-beige [animation-delay:500ms]">
-              Your demo order is confirmed. No payment was taken and no parcel will be sent, but it
-              is saved to your demo account so you can look back at it.
+              Your order is confirmed. You can find it in your account whenever you want to look back at it.
             </p>
           </div>
           <svg viewBox="0 0 100 180" aria-hidden className="h-44 w-auto shrink-0 text-beige lg:h-64">
@@ -77,7 +76,7 @@ export function SuccessPage() {
             <Link href="/shop">Continue shopping</Link>
           </Button>
           <Button asChild size="lg" variant="outline">
-            <Link href="/account/orders">View demo orders</Link>
+            <Link href="/account/orders">View orders</Link>
           </Button>
         </div>
       </div>

@@ -111,7 +111,7 @@ export function CartPage() {
           <Link href="/checkout">Proceed to checkout</Link>
         </Button>
         <p className="mt-4 text-sm text-umber">
-          The final delivery fee depends on your address. No real payment is ever taken.
+          The final delivery fee depends on your address. 
         </p>
       </aside>
     </div>

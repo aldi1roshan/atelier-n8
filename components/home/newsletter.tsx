@@ -31,9 +31,9 @@ export function Newsletter() {
         <Reveal delay={0.1}>
           {done ? (
             <div role="status" className="fade-up border-t border-ink pt-6">
-              <p className="font-serif text-2xl">Thank you. That’s how it would work.</p>
+              <p className="font-serif text-2xl">Thank you for joining us.</p>
               <p className="mt-2 text-umber">
-                This form is a demo, so your address was not sent or stored anywhere.
+                There is always a seat for you at the table.
               </p>
             </div>
           ) : (
@@ -73,7 +73,7 @@ export function Newsletter() {
                 role={error ? "alert" : undefined}
                 className={error ? "mt-3 text-sm text-alert" : "mt-3 text-sm text-umber"}
               >
-                {error || "Demo form. Nothing is sent or stored."}
+                {error || "One letter a month, never more."}
               </p>
             </form>
           )}

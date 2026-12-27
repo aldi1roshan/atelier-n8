@@ -27,7 +27,7 @@ function StockLine({ stock }: { stock: number }) {
           stock === 0 ? "bg-taupe" : low ? "bg-alert" : "bg-ink",
         )}
       />
-      {text} <span className="text-umber/80">(demo)</span>
+      {text}
     </p>
   );
 }
@@ -58,7 +58,7 @@ export function PurchaseForm({ product, onAdded }: { product: Product; onAdded?:
       return;
     }
     if (added < quantity) {
-      toast({ title: `We added ${added}`, description: "That is all the demo stock remaining." });
+      toast({ title: `We added ${added}`, description: "That is all we have left." });
     }
     setQuantity(1);
     onAdded?.();

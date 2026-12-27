@@ -46,7 +46,7 @@ npm run start
 - **Bag**: slide-over drawer and full page, quantity limits, undo on remove, promo codes.
 - **Checkout**: Indonesian address and mobile validation, 38 provinces, three delivery options,
   four payment options, order confirmation.
-- **Demo account**: profile, order history, order detail, wishlist.
+- **Account**: profile, order history, order detail, wishlist.
 - **Content pages**: The House, Collections, Contact, FAQ, Shipping & Returns, Privacy, Terms.
 
 Promo codes to try: `ATELIER10`, `NUMERO8` and `FREESHIP`.
@@ -56,7 +56,7 @@ Promo codes to try: `ATELIER10`, `NUMERO8` and `FREESHIP`.
 ```text
 app/            Routes, metadata, error and not-found pages
 components/
-  account/      Demo sign-in, profile, orders
+  account/      Sign-in, profile, orders
   cart/         Bag drawer, bag page, summary, promo form
   catalog/      Filters and product listing
   checkout/     Address form, options, payment simulation, confirmation
@@ -103,13 +103,16 @@ open tabs. Every key starts with `atelier-n8:v1:`.
 | `customer` | The demo profile |
 
 Anything typed at checkout stays in the browser, unencrypted. Use made-up details. The account page
-has a button that clears the demo data.
+has a button that clears this data.
 
 ## What is simulated
 
+The interface reads like a finished store, for presentation. The footer and the Terms page say that
+it is a concept store and that orders are not fulfilled. Keep those lines while the site is public.
+
 | Area | What really happens |
 | --- | --- |
-| Payment (QRIS, virtual account, e-wallet, COD) | A button marks the order as confirmed in this browser. The QR artwork cannot be scanned and no account numbers are shown. |
+| Payment (QRIS, virtual account, e-wallet, COD) | A button marks the order as confirmed in this browser. The QRIS artwork cannot be scanned and no account numbers are shown. |
 | Orders | Numbers are generated locally. Nobody receives the order. |
 | Sign-in | Any name and email are accepted. No password, no authentication. |
 | Delivery | Prices and dates are fixed estimates in `data/commerce.ts`. |

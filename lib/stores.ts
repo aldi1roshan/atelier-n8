@@ -5,7 +5,7 @@ import { createPersistentStore } from "@/lib/persistent-store";
 import type {
   CartLine,
   CheckoutForm,
-  DemoCustomer,
+  Customer,
   Order,
   PaymentMethodId,
   ShippingMethodId,
@@ -43,7 +43,7 @@ const lineKey = (productId: string, color: string, size: string | null) =>
 export const unitsInCart = (lines: CartLine[], productId: string) =>
   lines.reduce((sum, l) => (l.productId === productId ? sum + l.quantity : sum), 0);
 
-/** Adds to the bag, never past demo stock. Returns the number of units added. */
+/** Adds to the bag, never past stock. Returns the number of units added. */
 export function addToCart(input: Omit<CartLine, "key">): number {
   const product = getProductById(input.productId);
   if (!product) return 0;
@@ -140,20 +140,23 @@ export const checkoutStore = createPersistentStore<CheckoutDraft>("checkout", EM
 
 /* ---------------------------------------------------------------- Orders */
 
-/** The order waiting on the simulated payment screen. */
+/** Early versions of the site numbered orders "DEMO-…". Those are dropped on load. */
+const isLegacyNumber = (number: unknown) => String(number).startsWith("DEMO-");
+
+/** The order waiting on the payment screen. */
 export const pendingOrderStore = createPersistentStore<Order | null>("pending-order", null, (raw) =>
-  isRecord(raw) && typeof raw.number === "string" ? (raw as unknown as Order) : null,
+  isRecord(raw) && typeof raw.number === "string" && !isLegacyNumber(raw.number) ? (raw as unknown as Order) : null,
 );
 
 export const ordersStore = createPersistentStore<Order[]>("orders", [], (raw) =>
-  Array.isArray(raw) ? (raw as Order[]).filter((o) => isRecord(o) && Array.isArray(o.items)) : [],
+  Array.isArray(raw) ? (raw as Order[]).filter((o) => isRecord(o) && Array.isArray(o.items) && !isLegacyNumber(o.number)) : [],
 );
 
 /** Files the pending order as confirmed and empties the bag. Nothing is charged. */
 export function confirmPendingOrder(): Order | null {
   const pending = pendingOrderStore.get();
   if (!pending) return null;
-  const order: Order = { ...pending, status: "Confirmed (demo)" };
+  const order: Order = { ...pending, status: "Confirmed" };
   ordersStore.set((orders) => [order, ...orders.filter((o) => o.number !== order.number)]);
   pendingOrderStore.reset();
   clearCart();
@@ -163,11 +166,11 @@ export function confirmPendingOrder(): Order | null {
 
 /* --------------------------------------------------------------- Account */
 
-export const customerStore = createPersistentStore<DemoCustomer | null>("customer", null, (raw) =>
-  isRecord(raw) && typeof raw.name === "string" ? (raw as unknown as DemoCustomer) : null,
+export const customerStore = createPersistentStore<Customer | null>("customer", null, (raw) =>
+  isRecord(raw) && typeof raw.name === "string" ? (raw as unknown as Customer) : null,
 );
 
-export function clearDemoData() {
+export function clearAllData() {
   [cartStore, wishlistStore, recentStore, checkoutStore, pendingOrderStore, ordersStore].forEach(
     (store) => store.reset(),
   );

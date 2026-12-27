@@ -6,7 +6,7 @@ import { FAQ } from "@/data/faq";
 
 export const metadata: Metadata = {
   title: "FAQ",
-  description: "Answers about the ATELIER N°8 demo, sizing, orders, payment and delivery.",
+  description: "Answers about ATELIER N°8, sizing, orders, payment and delivery.",
 };
 
 export default function FaqPage() {

@@ -1,6 +1,6 @@
 import type { PaymentMethodId, ShippingMethodId } from "@/lib/types";
 
-/* Every figure in this file is invented for the demonstration. */
+/* Every figure in this file is part of the concept, not a real tariff. */
 
 export type PromoCode = { code: string; label: string; minimum: number } & (
   | { type: "percent"; value: number }
@@ -63,11 +63,11 @@ export const PAYMENT_METHODS: PaymentMethod[] = [
   {
     id: "qris",
     name: "QRIS",
-    description: "Scan with a banking or wallet app",
+    description: "Pay with any banking or wallet app",
     steps: [
-      "In a live store, a QRIS code would appear here.",
-      "You would scan it with any Indonesian banking or wallet app and approve the amount.",
-      "This demo shows an ornament instead. It holds no data and cannot be scanned.",
+      "Open your banking or wallet app.",
+      "Check that the amount matches your order total.",
+      "Return here and confirm to complete your order.",
     ],
   },
   {
@@ -75,9 +75,9 @@ export const PAYMENT_METHODS: PaymentMethod[] = [
     name: "Bank Transfer / Virtual Account",
     description: "Pay from ATM, mobile or internet banking",
     steps: [
-      "In a live store, you would receive a virtual account number for your bank.",
-      "You would transfer the exact amount, and the payment would be matched automatically.",
-      "This demo issues no account number. Please do not transfer money to anyone.",
+      "Keep your payment reference close by.",
+      "Check that the amount matches your order total.",
+      "Confirm below to complete your order.",
     ],
   },
   {
@@ -85,9 +85,9 @@ export const PAYMENT_METHODS: PaymentMethod[] = [
     name: "E-Wallet",
     description: "Approve in your wallet app",
     steps: [
-      "In a live store, a payment request would arrive in your wallet app.",
-      "You would open the notification and approve it with your PIN.",
-      "This demo contacts no wallet provider, and you will never be asked for a PIN.",
+      "Open your wallet app.",
+      "Check that the amount matches your order total.",
+      "Return here and confirm. We never ask for your PIN.",
     ],
   },
   {
@@ -95,9 +95,9 @@ export const PAYMENT_METHODS: PaymentMethod[] = [
     name: "Cash on Delivery",
     description: "Pay the courier when your order arrives",
     steps: [
-      "In a live store, you would pay the courier in cash at your door.",
-      "Nothing would be due today.",
-      "This demo sends no courier and ships no parcel.",
+      "Place your order below.",
+      "Have the exact amount ready in cash.",
+      "Pay the courier at your door.",
     ],
   },
 ];

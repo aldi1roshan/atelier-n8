@@ -8,7 +8,7 @@ import { SITE_IMAGES } from "@/data/site-images";
 
 export const metadata: Metadata = {
   title: "Contact Us",
-  description: "Questions about sizing, care, orders or repairs. The ATELIER N°8 client care demo.",
+  description: "Questions about sizing, care, orders or repairs.  ATELIER N°8 client care.",
 };
 
 export default function ContactPage() {
@@ -31,8 +31,7 @@ export default function ContactPage() {
             <div>
               <dt className="font-serif text-xl">The boutique</dt>
               <dd className="mt-1 text-umber">
-                Imagined for central Jakarta, behind a door with a number eight on it. There is no
-                physical address to visit.
+                Online only for now, and open at every hour.
               </dd>
             </div>
             <div>

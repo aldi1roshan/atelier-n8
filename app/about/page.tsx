@@ -114,8 +114,7 @@ export default function AboutPage() {
       </section>
 
       <p className="gutter py-10 text-sm text-umber">
-        ATELIER N°8, its history and its people are fictional. The site was designed and built by
-        SHANCORE as a portfolio project.
+        ATELIER N°8 is a concept house, imagined, designed and built by SHANCORE.
       </p>
     </>
   );

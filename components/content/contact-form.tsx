@@ -44,8 +44,7 @@ export function ContactForm() {
       <div role="status" className="fade-up bg-paper p-8 sm:p-12">
         <h2 className="display text-4xl">Thank you, {values.name.trim().split(" ")[0]}.</h2>
         <p className="mt-4 max-w-md text-umber">
-          In a live store, your message would now be with client care. This is a demo, so it was not
-          sent or saved.
+          It’s always a pleasure to hear from someone who cares about how things are made.
         </p>
         <Button
           variant="outline"
@@ -77,7 +76,6 @@ export function ContactForm() {
         <Button type="submit" size="lg">
           Send message
         </Button>
-        <p className="mt-4 text-sm text-umber">Demo form. Messages are not delivered.</p>
       </div>
     </form>
   );
