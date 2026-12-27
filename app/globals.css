@@ -1,0 +1,249 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #1a1714;
+  --color-coal: #26221e;
+  --color-paper: #ffffff;
+  --color-ivory: #f7f3ec;
+  --color-sand: #ece3d6;
+  --color-beige: #ddcfbc;
+  --color-taupe: #8f7d6c;
+  --color-umber: #695b4e;
+  --color-line: #ddd5c9;
+  --color-alert: #8a3324;
+
+  --font-sans: var(--font-hanken), "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--font-bodoni), "Bodoni 72", Didot, "Times New Roman", serif;
+
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+
+  --ease-atelier: cubic-bezier(0.22, 1, 0.36, 1);
+  --breakpoint-xs: 26rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    background: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    font-variant-numeric: lining-nums;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button:not(:disabled),
+  [role="button"],
+  summary,
+  select {
+    cursor: pointer;
+  }
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-ivory);
+  }
+  :focus-visible {
+    outline: 1.5px solid currentColor;
+    outline-offset: 3px;
+  }
+}
+
+/* Editorial headline: high-contrast Bodoni, set tight. */
+@utility display {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 0.98;
+}
+
+@utility gutter {
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2.5rem;
+  }
+  @media (width >= 80rem) {
+    padding-inline: 3.5rem;
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Text link with an underline that redraws on hover. */
+@utility link-line {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 1px;
+  padding-bottom: 0.2em;
+  @media (hover: hover) {
+    &:hover {
+      animation: redraw 0.7s var(--ease-atelier);
+    }
+  }
+}
+
+@utility link-hover {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 100% 100%;
+  background-size: 0 1px;
+  padding-bottom: 0.15em;
+  transition: background-size 0.5s var(--ease-atelier);
+  &:hover,
+  &[aria-current="page"],
+  &[aria-expanded="true"] {
+    background-position: 0 100%;
+    background-size: 100% 1px;
+  }
+}
+
+@keyframes redraw {
+  0% {
+    background-position: 100% 100%;
+    background-size: 100% 1px;
+  }
+  45% {
+    background-position: 100% 100%;
+    background-size: 0 1px;
+  }
+  46% {
+    background-position: 0 100%;
+    background-size: 0 1px;
+  }
+  100% {
+    background-position: 0 100%;
+    background-size: 100% 1px;
+  }
+}
+
+/* Route transition. Pure CSS so the page paints before hydration. */
+@utility page-in {
+  animation: page-in 0.7s var(--ease-atelier) both;
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@utility rise-in {
+  animation: rise-in 1.2s var(--ease-atelier) both;
+}
+@keyframes rise-in {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+@utility settle-in {
+  animation: settle-in 2.2s var(--ease-atelier) both;
+}
+@keyframes settle-in {
+  from {
+    transform: scale(1.09);
+  }
+}
+
+@utility fade-up {
+  animation: fade-up 1.1s var(--ease-atelier) both;
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@utility skeleton {
+  background: linear-gradient(100deg, var(--color-sand) 35%, #f4ede3 50%, var(--color-sand) 65%);
+  background-size: 250% 100%;
+  animation: shimmer 1.8s linear infinite;
+}
+@keyframes shimmer {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -80% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Motion writes these inline, so reduced motion has to override them here. */
+@media (prefers-reduced-motion: reduce) {
+  [data-clip] {
+    clip-path: none !important;
+  }
+  [data-parallax] {
+    transform: none !important;
+  }
+}
+
+@keyframes accordion-open {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+}
+@keyframes accordion-close {
+  from {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+  to {
+    height: 0;
+    opacity: 0;
+  }
+}
+
+@utility product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 0.75rem;
+  row-gap: 2.5rem;
+  @media (width >= 48rem) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 1.25rem;
+    row-gap: 3.5rem;
+  }
+  @media (width >= 80rem) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 1.5rem;
+    row-gap: 4.5rem;
+  }
+}
