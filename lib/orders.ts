@@ -1,10 +1,10 @@
 import { PAYMENT_METHODS, SHIPPING_METHODS } from "@/data/commerce";
-import { getProductById } from "@/data/products";
+import { liveProductById } from "@/lib/catalogue";
 import type { CartLine, Order, OrderItem, PaymentMethodId, ShippingMethodId } from "@/lib/types";
 
 export const toOrderItems = (lines: CartLine[]): OrderItem[] =>
   lines.flatMap((line) => {
-    const product = getProductById(line.productId);
+    const product = liveProductById(line.productId);
     return product ? [{ ...line, name: product.name, unitPrice: product.price }] : [];
   });
 

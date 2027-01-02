@@ -1,12 +1,16 @@
+"use client";
+
 import Link from "next/link";
 import { Reveal } from "@/components/motion/reveal";
 import { ProductCard } from "@/components/product/product-card";
-import { newArrivals } from "@/data/products";
+import { PRODUCTS, newArrivals } from "@/data/products";
+import { useLiveProducts } from "@/lib/catalogue";
 
 /** One large lead piece beside a two-by-two of supporting pieces. */
 export function NewArrivals() {
-  const all = newArrivals();
+  const all = newArrivals(useLiveProducts(PRODUCTS));
   const lead = all.find((p) => p.slug === "dune-duster-coat") ?? all[0];
+  if (!lead) return null;
   const rest = all.filter((p) => p.id !== lead.id && p.stock > 0).slice(0, 4);
 
   return (

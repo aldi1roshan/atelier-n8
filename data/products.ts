@@ -622,10 +622,10 @@ export const getProductBySlug = (slug: string) => BY_SLUG.get(slug);
 export const byNewest = (a: Product, b: Product) => b.releasedAt.localeCompare(a.releasedAt);
 export const byPopularity = (a: Product, b: Product) => b.popularity - a.popularity;
 
-export const newArrivals = () =>
-  PRODUCTS.filter((p) => p.badges.includes("New Arrival")).sort(byNewest);
-export const bestSellers = () =>
-  PRODUCTS.filter((p) => p.badges.includes("Best Seller")).sort(byPopularity);
+export const newArrivals = (list = PRODUCTS) =>
+  list.filter((p) => p.badges.includes("New Arrival")).sort(byNewest);
+export const bestSellers = (list = PRODUCTS) =>
+  list.filter((p) => p.badges.includes("Best Seller")).sort(byPopularity);
 
 /** Same collection first, then same category, then whatever people like most. */
 export function relatedProducts(product: Product, count = 4): Product[] {

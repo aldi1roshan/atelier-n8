@@ -1,10 +1,11 @@
 import Link from "next/link";
+import { StoreFrame } from "@/components/layout/store-frame";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/states";
 
 export default function NotFound() {
   return (
-    <EmptyState
+    <StoreFrame><EmptyState
       className="min-h-[90svh] justify-center pt-32"
       title="This door has no number"
       action={
@@ -19,6 +20,6 @@ export default function NotFound() {
       }
     >
       The page you’re looking for has moved, or it never existed.
-    </EmptyState>
+    </EmptyState></StoreFrame>
   );
 }

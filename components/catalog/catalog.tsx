@@ -18,6 +18,7 @@ import {
   newArrivals,
   searchProducts,
 } from "@/data/products";
+import { useLiveProducts } from "@/lib/catalogue";
 import type { Product } from "@/lib/types";
 import { cn, formatIDR, pluralize } from "@/lib/utils";
 import { FilterDrawer } from "./filter-drawer";
@@ -31,10 +32,10 @@ const SORTERS: Record<SortKey, (a: Product, b: Product) => number> = {
 };
 
 const SCOPES = {
-  all: { list: PRODUCTS, sort: "featured" },
-  new: { list: newArrivals(), sort: "newest" },
-  best: { list: bestSellers(), sort: "popular" },
-} satisfies Record<string, { list: Product[]; sort: SortKey }>;
+  all: { pick: (list) => list, sort: "featured" },
+  new: { pick: newArrivals, sort: "newest" },
+  best: { pick: bestSellers, sort: "popular" },
+} satisfies Record<string, { pick: (list: Product[]) => Product[]; sort: SortKey }>;
 
 interface CatalogProps {
   scope?: keyof typeof SCOPES;
@@ -49,7 +50,8 @@ export function Catalog({ scope = "all", title, intro }: CatalogProps) {
   const params = useSearchParams();
   const [filtersOpen, setFiltersOpen] = useState(false);
 
-  const { list: base, sort: defaultSort } = SCOPES[scope];
+  const { pick, sort: defaultSort } = SCOPES[scope];
+  const base = pick(useLiveProducts(PRODUCTS));
   const category = getCategory(params.get("category"));
   const collection = getCollection(params.get("collection"));
   const query = params.get("q")?.trim() ?? "";
@@ -74,8 +76,9 @@ export function Catalog({ scope = "all", title, intro }: CatalogProps) {
     (p) =>
       (!collection || p.collection === collection.slug) &&
       (!inStock || p.stock > 0) &&
-      p.price >= min &&
-      p.price <= max,
+      // At the bounds the filter is off, so a price set outside them still shows.
+      (min <= PRICE_BOUNDS.min || p.price >= min) &&
+      (max >= PRICE_BOUNDS.max || p.price <= max),
   );
   const products = matches
     .filter((p) => !category || p.category === category.slug)

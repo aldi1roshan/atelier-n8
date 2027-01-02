@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProductGallery } from "@/components/product/product-gallery";
 import { ProductRow, RecentlyViewed } from "@/components/product/product-rows";
+import { LiveBadges, LivePrice } from "@/components/product/live-price";
 import { PurchaseForm } from "@/components/product/purchase-form";
 import { RecordView } from "@/components/product/record-view";
 import { Accordion } from "@/components/ui/accordion";
@@ -59,12 +60,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
             <h1 className="display mt-6 text-[clamp(2.5rem,3.8vw,4rem)]">{keepHyphens(product.name)}</h1>
             <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
-              <p className="text-lg tabular-nums">{formatIDR(product.price)}</p>
-              {product.badges.map((badge) => (
-                <span key={badge} className="bg-sand px-3 py-1 text-xs font-medium">
-                  {badge}
-                </span>
-              ))}
+              <LivePrice product={product} />
+              <LiveBadges product={product} />
             </div>
             <p className="mb-9 mt-6 max-w-[52ch] text-base leading-relaxed text-umber">
               {product.description}
@@ -111,7 +108,6 @@ export default async function ProductPage({ params }: ProductPageProps) {
                           within 14 days.
                         </p>
                         <p className="mt-3">
-                          
                           <Link href="/shipping-returns" className="link-line text-ink">
                             Read the full policy
                           </Link>

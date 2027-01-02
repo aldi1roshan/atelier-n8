@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { EmptyState, ProductGridSkeleton } from "@/components/ui/states";
 import { getProductById } from "@/data/products";
+import { catalogueStore } from "@/lib/catalogue";
 import { useHydrated } from "@/lib/persistent-store";
 import { wishlistStore } from "@/lib/stores";
 import { pluralize } from "@/lib/utils";
@@ -13,10 +14,12 @@ import { pluralize } from "@/lib/utils";
 /** Open to everyone, signed in or not: the list belongs to the browser. */
 export function WishlistPage() {
   const hydrated = useHydrated();
+  const overrides = catalogueStore.use();
   const products = wishlistStore
     .use()
     .map(getProductById)
-    .filter((p) => p !== undefined);
+    .filter((p) => p !== undefined)
+    .filter((p) => !overrides[p.id]?.hidden);
 
   if (!hydrated) return <ProductGridSkeleton count={4} />;
   if (products.length === 0) {

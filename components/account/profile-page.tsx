@@ -6,7 +6,8 @@ import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { TextField } from "@/components/ui/field";
 import { orderPieces } from "@/lib/orders";
-import { clearAllData, customerStore, ordersStore, wishlistStore } from "@/lib/stores";
+import { clearAllData } from "@/lib/persistent-store";
+import { customerStore, ordersStore, wishlistStore } from "@/lib/stores";
 import type { Customer } from "@/lib/types";
 import { toast } from "@/lib/ui-store";
 import { formatDate, formatIDR, pluralize } from "@/lib/utils";
@@ -127,7 +128,7 @@ function Profile({ customer }: { customer: Customer }) {
             <ConfirmDialog
               trigger={<Button variant="ghost">Clear my data</Button>}
               title="Clear all your data?"
-              description="This removes your profile, orders, wishlist, bag and checkout details from this browser. It can’t be undone."
+              description="This removes your profile, orders, wishlist, bag, checkout details and messages from this browser, and returns the shop to its original state. It can’t be undone."
               confirmLabel="Clear everything"
               onConfirm={() => {
                 clearAllData();

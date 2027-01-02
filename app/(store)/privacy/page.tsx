@@ -33,7 +33,8 @@ export default function PrivacyPage() {
                 <li>your wishlist and recently viewed pieces;</li>
                 <li>the name, email and phone number in your profile;</li>
                 <li>checkout details you have typed, including the address;</li>
-                <li>your orders.</li>
+                <li>your orders;</li>
+                <li>messages and newsletter sign-ups you submit.</li>
               </ul>
               <p>
                 Anyone who uses the same browser could see them. If you share a device, clear them when you finish.
@@ -67,7 +68,7 @@ export default function PrivacyPage() {
           title: "Forms",
           body: (
             <p>
-              What you type in the newsletter and contact forms is checked in your browser and then discarded. It is not sent to us.
+              What you type in the newsletter and contact forms is kept in your browser, like the rest. It is not sent to us.
             </p>
           ),
         },

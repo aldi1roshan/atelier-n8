@@ -1,12 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bodoni_Moda, Hanken_Grotesk } from "next/font/google";
 import type { ReactNode } from "react";
-import { CartDrawer } from "@/components/cart/cart-drawer";
-import { Footer } from "@/components/layout/footer";
-import { Header } from "@/components/layout/header";
-import { SearchPanel } from "@/components/layout/search-panel";
 import { MotionProvider } from "@/components/motion/motion-provider";
-import { QuickView } from "@/components/product/quick-view";
 import { Toaster } from "@/components/ui/toaster";
 import "./globals.css";
 
@@ -57,14 +52,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           Skip to content
         </a>
         <MotionProvider>
-          <Header />
-          <main id="main" className="min-h-[70vh] overflow-x-clip">
-            {children}
-          </main>
-          <Footer />
-          <CartDrawer />
-          <SearchPanel />
-          <QuickView />
+          {children}
           <Toaster />
         </MotionProvider>
       </body>

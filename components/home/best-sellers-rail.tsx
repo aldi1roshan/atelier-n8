@@ -6,11 +6,12 @@ import { useRef } from "react";
 import { Reveal } from "@/components/motion/reveal";
 import { ProductCard } from "@/components/product/product-card";
 import { Button } from "@/components/ui/button";
-import { bestSellers } from "@/data/products";
+import { PRODUCTS, bestSellers } from "@/data/products";
+import { useLiveProducts } from "@/lib/catalogue";
 
 export function BestSellersRail() {
   const rail = useRef<HTMLUListElement>(null);
-  const products = bestSellers().slice(0, 9);
+  const products = bestSellers(useLiveProducts(PRODUCTS)).slice(0, 9);
 
   const scroll = (direction: 1 | -1) => {
     const el = rail.current;

@@ -49,4 +49,5 @@ export const FOOTER_COLUMNS = [
 export const LEGAL_LINKS = [
   { href: "/privacy", label: "Privacy Policy" },
   { href: "/terms", label: "Terms & Conditions" },
+  { href: "/admin", label: "Staff" },
 ];

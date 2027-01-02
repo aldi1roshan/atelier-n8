@@ -3,6 +3,7 @@
 import { Eye } from "lucide-react";
 import Link from "next/link";
 import { Photo } from "@/components/ui/photo";
+import { useLiveProduct } from "@/lib/catalogue";
 import type { Product } from "@/lib/types";
 import { openQuickView } from "@/lib/ui-store";
 import { cn, formatIDR } from "@/lib/utils";
@@ -23,12 +24,13 @@ export const badgeFor = (product: Product) =>
     : (product.badges.find((b) => b === "Limited Edition") ?? product.badges[0]);
 
 export function ProductCard({
-  product,
+  product: base,
   sizes = "(min-width: 1280px) 23vw, (min-width: 768px) 31vw, 46vw",
   priority,
   aspect = "aspect-[4/5]",
   className,
 }: ProductCardProps) {
+  const product = useLiveProduct(base);
   const [first, second] = product.images;
   const badge = badgeFor(product);
 

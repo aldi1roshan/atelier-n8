@@ -3,13 +3,14 @@
 import { X } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
-import { PROMO_CODES } from "@/data/commerce";
 import { checkPromo } from "@/lib/pricing";
+import { promoLabel, promoStore } from "@/lib/promos";
 import { setPromoCode } from "@/lib/stores";
 
 export function PromoForm({ subtotal, promoCode }: { subtotal: number; promoCode: string | null }) {
   const [value, setValue] = useState("");
   const [error, setError] = useState("");
+  const codes = promoStore.use().filter((p) => p.active);
   const applied = promoCode ? checkPromo(promoCode, subtotal) : null;
 
   const apply = (code: string) => {
@@ -29,7 +30,7 @@ export function PromoForm({ subtotal, promoCode }: { subtotal: number; promoCode
         <div className="py-1">
           <p className="font-medium">{promoCode}</p>
           <p className={applied.ok ? "text-sm text-umber" : "text-sm text-alert"}>
-            {applied.ok ? applied.promo.label : applied.message}
+            {applied.ok ? promoLabel(applied.promo) : applied.message}
           </p>
         </div>
         <button
@@ -80,13 +81,13 @@ export function PromoForm({ subtotal, promoCode }: { subtotal: number; promoCode
       >
         {error || (
           <>
-            Available codes:{" "}
-            {PROMO_CODES.map((p, i) => (
+            {codes.length > 0 && "Available codes: "}
+            {codes.map((p, i) => (
               <span key={p.code}>
                 {i > 0 && ", "}
                 <button
                   type="button"
-                  title={p.label}
+                  title={promoLabel(p)}
                   onClick={() => apply(p.code)}
                   className="link-hover py-1 text-ink"
                 >

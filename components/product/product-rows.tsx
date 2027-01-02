@@ -2,12 +2,14 @@
 
 import { Reveal } from "@/components/motion/reveal";
 import { getProductById } from "@/data/products";
+import { useLiveProducts } from "@/lib/catalogue";
 import { recentStore } from "@/lib/stores";
 import type { Product } from "@/lib/types";
 import { ProductCard } from "./product-card";
 
 /** A titled row of cards: scrolls sideways on phones, sits on the grid above that. */
-export function ProductRow({ title, products }: { title: string; products: Product[] }) {
+export function ProductRow({ title, products: base }: { title: string; products: Product[] }) {
+  const products = useLiveProducts(base);
   if (products.length === 0) return null;
   return (
     <section aria-label={title} className="border-t py-20 lg:py-28">

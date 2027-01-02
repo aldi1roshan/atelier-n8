@@ -17,6 +17,7 @@ export function OrderSummary({ order }: { order: Order }) {
         <Fact label="Placed">{formatDate(order.placedAt)}</Fact>
         <Fact label="Status">{order.status}</Fact>
         <Fact label="Delivery">{shippingName(order.shippingMethod)}</Fact>
+        {order.tracking && <Fact label="Tracking number">{order.tracking}</Fact>}
         <Fact label="Payment">{paymentName(order.paymentMethod)}</Fact>
         <Fact label="Contact">
           {c.fullName}

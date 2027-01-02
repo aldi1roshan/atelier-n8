@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Photo } from "@/components/ui/photo";
 import { QuantityStepper } from "@/components/ui/quantity-stepper";
-import { getProductById } from "@/data/products";
+import { catalogueStore, liveProductById } from "@/lib/catalogue";
 import { cartStore, removeLine, restoreLine, setLineQuantity, unitsInCart } from "@/lib/stores";
 import type { CartLine } from "@/lib/types";
 import { toast } from "@/lib/ui-store";
@@ -13,7 +13,8 @@ export const variantLabel = (line: Pick<CartLine, "color" | "size">) =>
   [line.color, line.size].filter(Boolean).join(", ");
 
 export function CartLineItem({ line, large }: { line: CartLine; large?: boolean }) {
-  const product = getProductById(line.productId);
+  catalogueStore.use();
+  const product = liveProductById(line.productId);
   const { lines } = cartStore.use();
   if (!product) return null;
 

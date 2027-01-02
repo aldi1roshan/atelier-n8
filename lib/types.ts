@@ -93,15 +93,24 @@ export interface OrderItem extends CartLine {
   unitPrice: number;
 }
 
+export type OrderStatus =
+  | "Awaiting payment"
+  | "Confirmed"
+  | "Packed"
+  | "Shipped"
+  | "Delivered"
+  | "Cancelled";
+
 export interface Order extends OrderTotals {
   number: string;
   placedAt: string;
-  status: "Awaiting payment" | "Confirmed";
+  status: OrderStatus;
   items: OrderItem[];
   promoCode: string | null;
   shippingMethod: ShippingMethodId;
   paymentMethod: PaymentMethodId;
   customer: CheckoutForm;
+  tracking?: string;
 }
 
 export interface Customer {

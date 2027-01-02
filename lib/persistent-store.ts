@@ -4,6 +4,20 @@ import { useSyncExternalStore } from "react";
 
 const PREFIX = "atelier-n8:v1:";
 
+const resets: (() => void)[] = [];
+
+/** Empties every store, including ones whose page hasn’t been opened in this tab. */
+export function clearAllData() {
+  try {
+    Object.keys(window.localStorage)
+      .filter((key) => key.startsWith(PREFIX))
+      .forEach((key) => window.localStorage.removeItem(key));
+  } catch {
+    // Storage is blocked, so there is only memory to clear.
+  }
+  resets.forEach((reset) => reset());
+}
+
 /**
  * A tiny external store mirrored to LocalStorage.
  *
@@ -65,7 +79,10 @@ export function createPersistentStore<T>(name: string, initial: T, revive: (raw:
 
   const use = () => useSyncExternalStore(subscribe, get, () => initial);
 
-  return { get, set, use, reset: () => set(initial) };
+  const reset = () => set(initial);
+  resets.push(reset);
+
+  return { get, set, use, reset };
 }
 
 const noop = () => () => {};

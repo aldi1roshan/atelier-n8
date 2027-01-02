@@ -1,6 +1,7 @@
 "use client";
 
 import { getProductById } from "@/data/products";
+import { liveProductById, moveStock } from "@/lib/catalogue";
 import { createPersistentStore } from "@/lib/persistent-store";
 import type {
   CartLine,
@@ -45,8 +46,8 @@ export const unitsInCart = (lines: CartLine[], productId: string) =>
 
 /** Adds to the bag, never past stock. Returns the number of units added. */
 export function addToCart(input: Omit<CartLine, "key">): number {
-  const product = getProductById(input.productId);
-  if (!product) return 0;
+  const product = liveProductById(input.productId);
+  if (!product || product.hidden) return 0;
   const room = product.stock - unitsInCart(cartStore.get().lines, product.id);
   const added = Math.max(0, Math.min(room, input.quantity));
   if (added === 0) return 0;
@@ -66,7 +67,7 @@ export function addToCart(input: Omit<CartLine, "key">): number {
 export function setLineQuantity(key: string, quantity: number) {
   cartStore.set((cart) => {
     const line = cart.lines.find((l) => l.key === key);
-    const product = line && getProductById(line.productId);
+    const product = line && liveProductById(line.productId);
     if (!line || !product) return cart;
     const room = product.stock - (unitsInCart(cart.lines, product.id) - line.quantity);
     const next = Math.max(1, Math.min(room, quantity));
@@ -158,6 +159,9 @@ export function confirmPendingOrder(): Order | null {
   if (!pending) return null;
   const order: Order = { ...pending, status: "Confirmed" };
   ordersStore.set((orders) => [order, ...orders.filter((o) => o.number !== order.number)]);
+  order.items.forEach((item) =>
+    moveStock(item.productId, -item.quantity, `Order ${order.number}`, "Online store"),
+  );
   pendingOrderStore.reset();
   clearCart();
   checkoutStore.set((draft) => ({ ...draft, paymentMethod: null }));
@@ -169,10 +173,3 @@ export function confirmPendingOrder(): Order | null {
 export const customerStore = createPersistentStore<Customer | null>("customer", null, (raw) =>
   isRecord(raw) && typeof raw.name === "string" ? (raw as unknown as Customer) : null,
 );
-
-export function clearAllData() {
-  [cartStore, wishlistStore, recentStore, checkoutStore, pendingOrderStore, ordersStore].forEach(
-    (store) => store.reset(),
-  );
-  customerStore.reset();
-}

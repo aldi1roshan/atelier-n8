@@ -3,14 +3,15 @@
 import Link from "next/link";
 import { CloseButton, Modal } from "@/components/ui/overlays";
 import { Photo } from "@/components/ui/photo";
-import { getProductById } from "@/data/products";
+import { catalogueStore, liveProductById } from "@/lib/catalogue";
 import { closeQuickView, useUI } from "@/lib/ui-store";
 import { formatIDR } from "@/lib/utils";
 import { PurchaseForm } from "./purchase-form";
 
 export function QuickView() {
   const { quickViewId } = useUI();
-  const product = quickViewId ? getProductById(quickViewId) : undefined;
+  catalogueStore.use();
+  const product = quickViewId ? liveProductById(quickViewId) : undefined;
 
   return (
     <Modal

@@ -6,7 +6,8 @@ import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { CloseButton, Drawer } from "@/components/ui/overlays";
 import { Photo } from "@/components/ui/photo";
-import { bestSellers, searchProducts } from "@/data/products";
+import { PRODUCTS, bestSellers, searchProducts } from "@/data/products";
+import { useLiveProducts } from "@/lib/catalogue";
 import { closePanel, useUI } from "@/lib/ui-store";
 import { formatIDR, pluralize } from "@/lib/utils";
 
@@ -16,8 +17,9 @@ function SearchContent() {
   const router = useRouter();
   const [query, setQuery] = useState("");
   const trimmed = query.trim();
-  const results = searchProducts(trimmed);
-  const shown = (trimmed ? results : bestSellers()).slice(0, 4);
+  const live = useLiveProducts(PRODUCTS);
+  const results = searchProducts(trimmed, live);
+  const shown = (trimmed ? results : bestSellers(live)).slice(0, 4);
 
   const submit = (event: FormEvent) => {
     event.preventDefault();

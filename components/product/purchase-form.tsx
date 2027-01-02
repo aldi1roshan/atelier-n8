@@ -4,6 +4,7 @@ import { Check } from "lucide-react";
 import { useId, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { QuantityStepper } from "@/components/ui/quantity-stepper";
+import { useLiveProduct } from "@/lib/catalogue";
 import { addToCart, cartStore, unitsInCart } from "@/lib/stores";
 import type { Product } from "@/lib/types";
 import { openPanel, toast } from "@/lib/ui-store";
@@ -33,7 +34,8 @@ function StockLine({ stock }: { stock: number }) {
 }
 
 /** Variant selection, quantity and add to bag. Shared by Quick View and the product page. */
-export function PurchaseForm({ product, onAdded }: { product: Product; onAdded?: () => void }) {
+export function PurchaseForm({ product: base, onAdded }: { product: Product; onAdded?: () => void }) {
+  const product = useLiveProduct(base);
   const id = useId();
   const [color, setColor] = useState(product.colors[0]?.name ?? "");
   const [size, setSize] = useState<string | null>(null);

@@ -1,17 +1,18 @@
-import { PROMO_CODES, SHIPPING_METHODS, zoneFor, type PromoCode, type Zone } from "@/data/commerce";
-import { getProductById } from "@/data/products";
+import { SHIPPING_METHODS, zoneFor, type PromoCode, type Zone } from "@/data/commerce";
+import { liveProductById } from "@/lib/catalogue";
+import { promoStore } from "@/lib/promos";
 import type { CartLine, OrderTotals, ShippingMethodId } from "@/lib/types";
 import { formatIDR } from "@/lib/utils";
 
 export const subtotalOf = (lines: CartLine[]) =>
-  lines.reduce((sum, l) => sum + (getProductById(l.productId)?.price ?? 0) * l.quantity, 0);
+  lines.reduce((sum, l) => sum + (liveProductById(l.productId)?.price ?? 0) * l.quantity, 0);
 
 export type PromoResult = { ok: true; promo: PromoCode } | { ok: false; message: string };
 
 export function checkPromo(input: string, subtotal: number): PromoResult {
   const code = input.trim().toUpperCase();
   if (!code) return { ok: false, message: "Enter a promo code." };
-  const promo = PROMO_CODES.find((p) => p.code === code);
+  const promo = promoStore.get().find((p) => p.active && p.code === code);
   if (!promo) return { ok: false, message: `“${code}” isn’t one of our codes.` };
   if (subtotal < promo.minimum) {
     return { ok: false, message: `${code} applies to orders over ${formatIDR(promo.minimum)}.` };

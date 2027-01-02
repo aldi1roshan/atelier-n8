@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { SelectField, TextAreaField, TextField } from "@/components/ui/field";
+import { receiveMessage } from "@/lib/inbox";
 import { isEmail } from "@/lib/validation";
 
 const TOPICS = ["A product", "Sizing and fit", "An order", "Repairs and care", "Press"].map((t) => ({
@@ -36,7 +37,9 @@ export function ContactForm() {
     if (!values.topic) found.topic = "Choose a topic.";
     if (values.message.trim().length < 10) found.message = "Write at least a sentence.";
     setErrors(found);
-    if (Object.keys(found).length === 0) setSent(true);
+    if (Object.keys(found).length > 0) return;
+    receiveMessage(values);
+    setSent(true);
   };
 
   if (sent) {

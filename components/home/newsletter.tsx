@@ -3,6 +3,7 @@
 import { ArrowRight } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { Reveal } from "@/components/motion/reveal";
+import { subscribe } from "@/lib/inbox";
 import { isEmail } from "@/lib/validation";
 
 export function Newsletter() {
@@ -17,6 +18,7 @@ export function Newsletter() {
       return;
     }
     setError("");
+    subscribe(email);
     setDone(true);
   };
 

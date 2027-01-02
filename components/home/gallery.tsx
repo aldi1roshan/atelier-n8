@@ -6,6 +6,7 @@ import { Reveal, RevealImage } from "@/components/motion/reveal";
 import { CloseButton, Modal } from "@/components/ui/overlays";
 import { Photo } from "@/components/ui/photo";
 import { getProductBySlug } from "@/data/products";
+import { catalogueStore, liveProductById } from "@/lib/catalogue";
 import { GALLERY } from "@/data/site-images";
 import { cn, formatIDR } from "@/lib/utils";
 
@@ -66,7 +67,8 @@ export function Gallery() {
 }
 
 function GalleryPost({ post }: { post: (typeof GALLERY)[number] }) {
-  const product = getProductBySlug(post.product);
+  catalogueStore.use();
+  const product = liveProductById(getProductBySlug(post.product)?.id ?? "");
   return (
     <div className="grid sm:grid-cols-[1.2fr_1fr]">
       <CloseButton className="absolute right-2 top-2 z-10 bg-ivory/80 hover:bg-ivory" />
@@ -75,7 +77,7 @@ function GalleryPost({ post }: { post: (typeof GALLERY)[number] }) {
       </div>
       <div className="flex flex-col justify-end p-6 sm:p-9">
         <p className="display text-2xl leading-snug sm:text-3xl">{post.caption}</p>
-        {product && (
+        {product && !product.hidden && (
           <Link
             href={`/products/${product.slug}`}
             className="group mt-8 flex items-center gap-4 border-t pt-6"
